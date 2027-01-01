@@ -1,6 +1,6 @@
 // כל התוכן של האתר נמצא כאן. כדי להחליף מוצר משנים את הקובץ הזה ואת התמונות בתיקייה sheets.
 window.PRODUCT = {
-  store: 'חנות אוטומטית',
+  store: 'עסק בסדר',
   name: 'ניהול עסק קטן',
   price: '39 ₪',
   buyUrl: 'https://danilorazon.gumroad.com/l/nihul-esek',
