@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>חנות אוטומטית</title>
+<meta name="claude:search" content="Hebrew store page for a small-business Excel workbook, with a free hourly rate calculator. Visitors enter target income, costs and billable hours and see the minimum hourly price. Dark plum page with rose accents; landing page, digital product shop, freelancer pricing calculator.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1a0f1f;--up:#2a1830;--rose:#ff8fa3;--soft:#cdbbd8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:#fff;font:17px/1.6 Heebo,Arial,sans-serif;overflow-x:clip}
+header,section,footer{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+header>*,section>*,footer>*{max-width:1160px;margin-inline:auto}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:32px}
+nav b{font-size:20px}a{color:var(--rose)}
+h1,h2{font-weight:300;line-height:1.1;margin:0 0 16px}h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(28px,4vw,40px)}
+p{max-width:62ch;margin:0 0 16px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:clamp(24px,4vw,56px);align-items:center}
+form{display:grid;gap:14px}label{display:grid;gap:4px;color:var(--soft)}
+input{font:400 18px Heebo,Arial,sans-serif;min-height:46px;padding:8px 12px;border:1px solid #8f7aa8;border-radius:6px;background:var(--up);color:#fff;width:100%}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+output{display:block}.big{font-size:clamp(64px,11vw,124px);font-weight:300;line-height:1;color:var(--rose)}
+.pink{background:var(--rose);color:#1a0f1f}.pink a{color:#1a0f1f}.up{background:var(--up)}
+img{width:100%;display:block;border-radius:6px}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:24px 40px;margin:32px auto 0}
+dt{font-weight:600;font-size:19px}dd{margin:0;color:var(--soft)}.price{font-size:64px;font-weight:300;line-height:1}
+.buy{display:inline-block;background:#1a0f1f;color:#fff!important;padding:13px 26px;border-radius:6px;font-weight:600;text-decoration:none}
+[hidden]{display:none!important}
+small{font-size:14px;color:var(--soft)}.pink small{color:#1a0f1f}
+</style></head><body>
+<header><nav><b>חנות אוטומטית</b><a href="#product">לקובץ המלא</a></nav>
+<div class="two"><div><h1>כמה לגבות לשעה כדי להרוויח באמת?</h1><p>מחשבון חינמי לעצמאים. משנים את המספרים והמחיר מתעדכן.</p>
+<form id="calc"><label>כמה רוצים להרוויח נטו בחודש (₪)<input id="net" type="number" min="0" inputmode="numeric" value="10000"></label>
+<label>הוצאות העסק בחודש (₪)<input id="costs" type="number" min="0" inputmode="numeric" value="1500"></label>
+<label>שעות שלקוחות משלמים עליהן בחודש<input id="hours" type="number" min="1" inputmode="numeric" value="80"></label>
+<label>אחוז להפרשה למסים וביטוח לאומי<input id="tax" type="number" min="0" max="90" inputmode="numeric" value="25"></label></form></div>
+<output for="net costs hours tax" aria-live="polite"><span>מחיר מינימום לשעה, לפני מע"מ</span><div class="big" id="rate"></div><p id="why"></p><small>המספרים ההתחלתיים הם דוגמה. זה אומדן ולא ייעוץ מס: את אחוז ההפרשה הנכון לך כדאי לקבל מרואה חשבון.</small></output></div></header>
+<section class="up" id="product"><h2>כל העסק בקובץ אקסל אחד, בעברית</h2><p>רושמים הכנסות והוצאות, והסיכום מראה כמה הרווחת, כמה להפריש וכמה כסף עוד בחוץ.</p>
+<img src="summary.png" alt="גיליון הסיכום: הכנסות, הוצאות, רווח והפרשה למסים לפי חודש, עם תרשים"><p><small>הנתונים בצילום הם לדוגמה.</small></p>
+<dl><div><dt>הכנסות וגבייה</dt><dd>עד 500 עסקאות. תשלום שעבר את המועד נצבע באדום, ואפשר לסנן ולראות רק אותו. אין מעקב אחרי תשלום חלקי.</dd></div><div><dt>הוצאות</dt><dd>עד 500 הוצאות, עם סיכום שנתי לפי קטגוריה. את המע"מ מהחשבונית רושמים ידנית.</dd></div><div><dt>סיכום שנתי</dt><dd>רווח, אומדן מע"מ והפרשה למסים לכל חודש.</dd></div><div><dt>מחשבון מחיר</dt><dd>מחיר לשעה ולפרויקט, כולל תוספת ביטחון.</dd></div></dl></section>
+<section class="pink"><div class="two"><div><h2>ניהול עסק קטן</h2><p>קובץ Excel להורדה. תשלום אחד, בלי מנוי. מתאים לעוסק פטור ולעוסק מורשה.</p><p>הקובץ לא מפיק חשבוניות ולא מחליף הנהלת חשבונות.</p></div><div><div class="price">39 ₪</div><p id="soon">המכירה עוד לא נפתחה. המחיר הוא המחיר המתוכנן.</p><a class="buy" id="buy" hidden>לקנייה והורדה</a></div></div></section>
+<footer><small>חנות אוטומטית. כלים פשוטים לעסקים קטנים.</small></footer>
+<script>{
+const BUY_URL=''; // Gumroad product link goes here; the button appears once it is set
+const $=i=>document.getElementById(i),f=n=>Math.ceil(n-1e-9).toLocaleString('he-IL');
+const draw=()=>{const [n,c,h,t]=['net','costs','hours','tax'].map(i=>+$(i).value);
+if(n<0||c<0||!(h>0)||t<0||t>90){$('rate').textContent='–';$('why').textContent='צריך לפחות שעה אחת, סכומים חיוביים ואחוז הפרשה עד 90.';return}
+const need=n/(1-t/100)+c;$('rate').textContent=f(need/h)+' ₪';$('why').textContent=`כדי להגיע ליעד צריך להכניס ${f(need)} ₪ בחודש, ב-${h} שעות עבודה בתשלום.`};
+$('calc').addEventListener('input',draw);$('calc').addEventListener('submit',e=>e.preventDefault());draw();
+if(BUY_URL){$('buy').href=BUY_URL;$('buy').hidden=false;$('soon').hidden=true}
+}</script>
+<script type="module">const h=self.claude?.hot,ids=['net','costs','hours','tax'],g=i=>document.getElementById(i);h?.snapshot?.(()=>({v:ids.map(i=>g(i).value)}));h?.ready?.(d=>{if(d?.v){ids.forEach((i,k)=>g(i).value=d.v[k]);g('calc').dispatchEvent(new Event('input'))}})</script>
+</body></html>
