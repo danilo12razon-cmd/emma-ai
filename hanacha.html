@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><title>כמה עולה לכם הנחה ללקוח? מחשבון הנחות לעצמאים | עסק בסדר</title>
+<meta name="description" content="מחשבון חינמי בעברית לעצמאים: מזינים מחיר, הוצאות ואחוז הנחה, ורואים כמה יורד הרווח וכמה עבודות צריך כדי להשלים אותו. בלי הרשמה.">
+<link rel="canonical" href="https://esek-beseder.github.io/hanacha.html">
+<meta property="og:type" content="website"><meta property="og:locale" content="he_IL"><meta property="og:url" content="https://esek-beseder.github.io/hanacha.html">
+<meta property="og:title" content="כמה עולה לכם הנחה ללקוח?"><meta property="og:description" content="10% הנחה יכולים להיות 20% פחות רווח. בדקו את המספרים שלכם, בחינם.">
+<meta property="og:image" content="https://esek-beseder.github.io/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="style.css" rel="stylesheet"></head><body>
+<a class="skip" href="#calc">דילוג למחשבון</a>
+<nav aria-label="ראשי"><b>עסק בסדר</b><a class="btn" href="./">לקובץ המלא, 39 ₪</a></nav>
+<main>
+<section id="calc-sec"><div class="two"><div><h1>כמה עולה לכם הנחה?</h1><p>מחשבון חינמי לעצמאים. שלושה מספרים, בלי הרשמה.</p>
+<form id="calc"><label>המחיר ללקוח, לפני מע"מ (₪)<input id="price" type="number" min="1" inputmode="numeric" value="1000"></label><label>ההוצאות על העבודה (₪)<input id="costs" type="number" min="0" inputmode="numeric" value="500"></label><label>אחוז ההנחה<input id="disc" type="number" min="0" max="100" inputmode="numeric" value="10"></label></form></div>
+<output for="price costs disc" aria-live="polite"><span>הרווח יורד</span><strong id="drop">20%</strong><span id="why"></span><small>המספרים ההתחלתיים הם דוגמה. החישוב לפני מס, ומניח שההוצאות לא משתנות.</small></output></div></section>
+<section id="legal">
+<h2>למה הרווח יורד יותר מהמחיר</h2>
+<p>ההנחה יורדת מהמחיר, אבל ההוצאות נשארות אותו דבר. לכן כל השקלים של ההנחה יוצאים מהרווח.</p>
+<p>בדוגמה: עבודה ב-1,000 ₪ עם 500 ₪ הוצאות משאירה 500 ₪. אחרי 10% הנחה המחיר הוא 900 ₪, והרווח 400 ₪. המחיר ירד ב-10%, והרווח ב-20%.</p>
+<h2>ככל שההוצאות גבוהות, ההנחה כואבת יותר</h2>
+<p>אותה עבודה ב-1,000 ₪ ואותם 10% הנחה, עם הוצאות שונות:</p>
+<table><thead><tr><th scope="col">הוצאות</th><th scope="col">רווח לפני ואחרי</th><th scope="col">הרווח יורד</th></tr></thead><tbody><tr><td>200 ₪</td><td>800 ₪, 700 ₪</td><td>12.5%</td></tr><tr><td>500 ₪</td><td>500 ₪, 400 ₪</td><td>20%</td></tr><tr><td>700 ₪</td><td>300 ₪, 200 ₪</td><td>33.3%</td></tr><tr><td>900 ₪</td><td>100 ₪, 0 ₪</td><td>100%</td></tr></tbody></table>
+<h2>לקוח מבקש הנחה. מה אפשר להציע במקום?</h2>
+<p>להוריד מחיר רק יחד עם משהו מהעבודה: פחות סבבי תיקונים, פחות פריטים או מועד גמיש יותר. אפשר גם לתת הנחה רק על תשלום מראש. כך הלקוח מקבל אפשרות, ואתם יודעים על מה ויתרתם.</p>
+<h2>לפני שנותנים הנחה, צריך לדעת כמה נשאר</h2>
+<p>בקובץ האקסל "ניהול עסק קטן" רושמים הכנסות והוצאות, ורואים את הרווח לפי חודש ומי עוד לא שילם. 39 ₪, תשלום אחד.</p>
+<p><a class="btn" href="./">לראות את הקובץ</a></p>
+<p>עוד מחשבון חינמי: <a href="mechir-lashaa.html">כמה לגבות לשעה</a></p>
+</section></main>
+<footer><b>עסק בסדר</b><nav class="links" aria-label="מידע משפטי"><a href="./">החנות</a><a class="cancel" href="legal.html#cancel">ביטול עסקה</a><a href="legal.html#terms">תנאי שימוש</a><a href="legal.html#privacy">פרטיות</a><a href="legal.html#access">נגישות</a></nav></footer>
+<script>
+const $ = i => document.getElementById(i), ids = ['price', 'costs', 'disc'];
+const nis = v => (v < 0 ? 'מינוס ' : '') + Math.abs(Math.round(v)).toLocaleString('he-IL') + ' ₪';
+const draw = () => {
+  const [p, c, d] = ids.map(i => +$(i).value);
+  const out = (a, b) => { $('drop').textContent = a; $('why').textContent = b; };
+  if (!(p > 0) || c < 0 || d < 0 || d > 100) return out('–', 'צריך מחיר חיובי, הוצאות מאפס ומעלה והנחה בין 0 ל-100.');
+  const was = p - c, now = p * (1 - d / 100) - c;
+  if (was <= 0) return out('אין רווח', 'גם בלי הנחה, ההוצאות מכסות את כל המחיר או יותר.');
+  const text = `מ-${nis(was)} ל-${nis(now)}.`;
+  if (now <= 0) return out(now < -.005 ? 'הפסד' : '100%', text + ' במחיר הזה לא נשאר רווח.');
+  out((Math.round((was - now) / was * 1000) / 10).toLocaleString('he-IL') + '%', text + (d ? ` כדי להגיע לאותו רווח צריך ${Math.round((was / now - 1) * 100).toLocaleString('he-IL')}% יותר עבודות כאלה.` : ''));
+};
+$('calc').addEventListener('input', draw); $('calc').addEventListener('submit', e => e.preventDefault()); draw();
+</script>
+</body></html>
