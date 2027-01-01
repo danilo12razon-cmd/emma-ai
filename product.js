@@ -4,7 +4,7 @@ window.PRODUCT = {
   name: 'ניהול עסק קטן',
   price: '39 ₪',
   closing: 'עבדת קשה על הכסף. עכשיו תדע לאן הוא הולך.',
-  buyUrl: 'https://danilorazon.gumroad.com/l/nihul-esek',
+  buyUrl: 'https://esekbeseder.gumroad.com/l/nihul-esek',
   sampleNote: 'הנתונים בגיליונות הם לדוגמה.',
   // הגיליונות האמיתיים שבקובץ, לפי הסדר שלהם
   parts: [
