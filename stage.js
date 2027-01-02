@@ -46,7 +46,7 @@ async function start() {
   const pose = (sc, i, narrow) => {
     const c = i - (N - 1) / 2, k = narrow ? .55 : 1;
     if (sc.view === 'stack') return { x: c * .2 * k + (narrow ? .08 : .3), y: -c * .17, z: -i * .42 - (narrow ? .5 : .9), rx: .14, ry: narrow ? -.34 : .5, o: 1 };
-    if (sc.view === 'explode') return { x: c * (narrow ? .16 : .5) + (narrow ? .1 : .25), y: -c * (narrow ? .62 : .3), z: -i * (narrow ? .7 : 1) - (narrow ? 2.2 : 1), rx: .16, ry: narrow ? -.5 : .82, o: 1 };
+    if (sc.view === 'explode') return { x: c * 4 / (N - 1) * (narrow ? .16 : .5) + (narrow ? .1 : .25), y: -c * 4 / (N - 1) * (narrow ? .62 : .3), z: -i * (narrow ? .7 : 1) - (narrow ? 2.2 : 1), rx: .16, ry: narrow ? -.5 : .82, o: 1 };
     const me = P.parts[i].id === sc.part;
     if (!me) return { x: c * 1.1 * k, y: -c * .5 + .3, z: -5 - i * .7, rx: .1, ry: .5, o: 0 };
     return sc.view === 'bars' ? { x: 0, y: -.25, z: -.3, rx: -.98, ry: 0, o: 1 } : { x: 0, y: 0, z: narrow ? 0 : .9, rx: .02, ry: narrow ? 0 : .13, o: 1 };

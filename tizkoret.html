@@ -12,7 +12,7 @@
 <main>
 <section id="calc-sec"><div class="two"><div><h1>לקוח לא שילם? ההודעה כבר כתובה</h1><p>ממלאים ארבעה פרטים, ומעתיקים. שתי הודעות בחינם, בלי הרשמה.</p>
 <form id="calc"><label>שם הלקוח<input id="name" type="text" maxlength="60" autocomplete="off" value="דנה"></label><label>על מה התשלום<input id="what" type="text" maxlength="80" autocomplete="off" value="עיצוב הלוגו"></label><label>הסכום (₪)<input id="sum" type="number" min="1" inputmode="decimal" value="1200"></label><label>תאריך התשלום שעבר<input id="due" type="date"></label><label>איזו תזכורת זו?<select id="tone"><option value="0">ראשונה, ידידותית</option><option value="1">שנייה, ברורה יותר</option><option value="2">שלישית, עם תאריך אחרון</option></select></label></form></div>
-<div class="msg"><label for="msg">ההודעה שלכם. אפשר לערוך</label><textarea id="msg" rows="9"></textarea><div class="acts"><button class="btn" id="copy" type="button">העתקת ההודעה</button><a class="btn" id="wa" target="_blank" rel="noopener">פתיחה בוואטסאפ</a></div><p id="st" role="status"></p><p id="left" role="status"></p><a class="offer" href="./"><b>לראות לבד מי מאחר, בלי לזכור</b><span>קובץ אקסל לעצמאים, 39 ₪, תשלום אחד</span></a><small>הפרטים ההתחלתיים הם דוגמה. מה שכותבים כאן לא נשלח לאתר. לחיצה על וואטסאפ פותחת שם את ההודעה, ואתם בוחרים למי לשלוח.</small></div></div></section>
+<div class="msg"><label for="msg">ההודעה שלכם. אפשר לערוך</label><textarea id="msg" rows="9"></textarea><div class="acts"><button class="btn" id="copy" type="button">העתקת ההודעה</button><a class="btn" id="wa" target="_blank" rel="noopener">פתיחה בוואטסאפ</a></div><p id="st" role="status"></p><p id="left" role="status"></p><a class="offer" href="./"><b>ההודעות נכתבות לבד לכל מי שמאחר</b><span>קובץ אקסל לעצמאים, 39 ₪, תשלום אחד</span></a><small>הפרטים ההתחלתיים הם דוגמה. מה שכותבים כאן לא נשלח לאתר. לחיצה על וואטסאפ פותחת שם את ההודעה, ואתם בוחרים למי לשלוח.</small></div></div></section>
 <section id="legal">
 <h2>מה צריך להיות בתזכורת תשלום</h2>
 <ul><li><strong>על מה התשלום.</strong> הלקוח לא צריך לחפש לאיזו עבודה התכוונתם.</li><li><strong>הסכום.</strong> מספר אחד, כמו בחשבונית.</li><li><strong>התאריך שעבר.</strong> עובדה, בלי להאשים.</li><li><strong>שאלה אחת.</strong> "מתי אפשר לצפות להעברה?" מבקשת תאריך. על "היי, מה קורה עם התשלום?" קל לענות "מטפל בזה".</li></ul>
@@ -20,7 +20,7 @@
 <p>אפשר לשלוח תזכורת ראשונה כבר ביום שאחרי המועד. לפעמים הלקוח פשוט שכח. אם אין תשובה אחרי כמה ימים, שולחים את השנייה. בשלישית מבקשים תאריך אחרון, ושואלים אם יש בעיה.</p>
 <p>אם גם זה לא עוזר, או שמדובר בסכום גדול, כדאי להתייעץ עם עורך דין. הכלי הזה עוזר לנסח הודעה, והוא לא ייעוץ משפטי.</p>
 <h2>איך לא לפספס את הלקוח הבא</h2>
-<p>בקובץ האקסל "ניהול עסק קטן" רושמים כל עסקה עם מועד התשלום שלה. תשלום שעבר את המועד נצבע באדום, כך שרואים למי צריך לכתוב. 39 ₪, תשלום אחד.</p>
+<p>בקובץ האקסל "ניהול עסק קטן" רושמים כל עסקה עם מועד התשלום שלה. תשלום שעבר את המועד נצבע באדום, כך שרואים למי צריך לכתוב, ובגיליון "תזכורות" מחכה לו הודעה מוכנה. 39 ₪, תשלום אחד.</p>
 <p><a class="btn" href="./">לראות את הקובץ</a></p>
 <p>עוד כלים לנסות: <a href="mechir-lashaa.html">כמה לגבות לשעה</a>, <a href="hanacha.html">כמה עולה הנחה ללקוח</a></p>
 </section></main>
@@ -45,7 +45,7 @@ $('calc').addEventListener('input', draw); $('calc').addEventListener('submit', 
 const use = freeUses('reminder'); let sent = [];
 const show = () => {
   const l = use.left();
-  $('left').textContent = l > 1 ? 'שתי הודעות בחינם.' : l ? 'נשארה הודעה אחת בחינם.' : 'השתמשתם בשתי ההודעות בחינם. הקובץ עוזר בהמשך: הוא מסמן באדום מי מאחר בתשלום.';
+  $('left').textContent = l > 1 ? 'שתי הודעות בחינם.' : l ? 'נשארה הודעה אחת בחינם.' : 'השתמשתם בשתי ההודעות בחינם. בקובץ האקסל ההודעות נכתבות לבד לכל לקוח שמאחר, בלי הגבלה.';
   if (!l) { [...ids, 'tone'].forEach(i => { $(i).disabled = true; }); $('msg').readOnly = true; $('copy').hidden = $('wa').hidden = !sent.includes($('msg').value); }
 };
 // Copying and sending the same message counts once.
