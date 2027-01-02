@@ -33,11 +33,11 @@ pick(1);
 const f = n => Math.ceil(n - 1e-9).toLocaleString('he-IL'), ids = ['net', 'costs', 'hours', 'tax'];
 const draw = () => {
   const [n, c, h, t] = ids.map(i => +$(i).value);
-  if (n < 0 || c < 0 || !(h > 0) || t < 0 || t > 90) { $('rate').textContent = '–'; $('why').textContent = 'צריך לפחות שעה אחת, סכומים חיוביים ואחוז הפרשה עד 90.'; return; }
+  if (n < 0 || c < 0 || !(h > 0) || t < 0 || t > 90) { $('rate').textContent = '–'; $('why').textContent = 'צריך לפחות שעה אחת, סכומים חיוביים ואחוז הפרשה עד 90.'; return false; }
   const need = n / (1 - t / 100) + c;
   $('rate').textContent = f(need / h) + ' ₪'; $('why').textContent = `כדי להגיע ליעד צריך להכניס ${Math.round(need).toLocaleString('he-IL')} ₪ בחודש, ב-${h} שעות עבודה בתשלום.`;
 };
-$('calc').addEventListener('input', draw); $('calc').addEventListener('submit', e => e.preventDefault()); draw();
+freeCalc('hour', ids, draw, 'בקובץ האקסל המחשבון הזה פתוח בלי הגבלה.');
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => ({ v: ids.map(i => $(i).value) }));
 hot?.ready?.(d => { if (d?.v) { ids.forEach((i, k) => { $(i).value = d.v[k]; }); draw(); } });
