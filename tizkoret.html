@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><title>הודעה ללקוח שלא שילם: נוסח מוכן להעתקה | עסק בסדר</title>
+<meta name="description" content="כלי חינמי בעברית: ממלאים שם, סכום ותאריך, ומקבלים הודעת תזכורת מנומסת ללקוח שלא שילם. מעתיקים או שולחים בוואטסאפ. בלי הרשמה.">
+<link rel="canonical" href="https://esek-beseder.github.io/tizkoret.html">
+<meta property="og:type" content="website"><meta property="og:locale" content="he_IL"><meta property="og:url" content="https://esek-beseder.github.io/tizkoret.html">
+<meta property="og:title" content="לקוח לא שילם? ההודעה כבר כתובה"><meta property="og:description" content="שם, סכום ותאריך, ויש לכם תזכורת מנומסת וברורה. בחינם.">
+<meta property="og:image" content="https://esek-beseder.github.io/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="style.css" rel="stylesheet"></head><body>
+<a class="skip" href="#calc">דילוג לכתיבת ההודעה</a>
+<nav aria-label="ראשי"><b>עסק בסדר</b><a class="btn" href="./">לקובץ המלא, 39 ₪</a></nav>
+<main>
+<section id="calc-sec"><div class="two"><div><h1>לקוח לא שילם? ההודעה כבר כתובה</h1><p>ממלאים ארבעה פרטים, ומעתיקים. חינם, בלי הרשמה.</p>
+<form id="calc"><label>שם הלקוח<input id="name" type="text" maxlength="60" autocomplete="off" value="דנה"></label><label>על מה התשלום<input id="what" type="text" maxlength="80" autocomplete="off" value="עיצוב הלוגו"></label><label>הסכום (₪)<input id="sum" type="number" min="1" inputmode="decimal" value="1200"></label><label>תאריך התשלום שעבר<input id="due" type="date"></label><label>איזו תזכורת זו?<select id="tone"><option value="0">ראשונה, ידידותית</option><option value="1">שנייה, ברורה יותר</option><option value="2">שלישית, עם תאריך אחרון</option></select></label></form></div>
+<div class="msg"><label for="msg">ההודעה שלכם. אפשר לערוך</label><textarea id="msg" rows="9"></textarea><div class="acts"><button class="btn" id="copy" type="button">העתקת ההודעה</button><a class="btn" id="wa" target="_blank" rel="noopener">פתיחה בוואטסאפ</a></div><p id="st" role="status"></p><small>הפרטים ההתחלתיים הם דוגמה. מה שכותבים כאן לא נשלח לאתר. לחיצה על וואטסאפ פותחת שם את ההודעה, ואתם בוחרים למי לשלוח.</small></div></div></section>
+<section id="legal">
+<h2>מה צריך להיות בתזכורת תשלום</h2>
+<ul><li><strong>על מה התשלום.</strong> הלקוח לא צריך לחפש לאיזו עבודה התכוונתם.</li><li><strong>הסכום.</strong> מספר אחד, כמו בחשבונית.</li><li><strong>התאריך שעבר.</strong> עובדה, בלי להאשים.</li><li><strong>שאלה אחת.</strong> "מתי אפשר לצפות להעברה?" מבקשת תאריך. על "היי, מה קורה עם התשלום?" קל לענות "מטפל בזה".</li></ul>
+<h2>מתי לשלוח</h2>
+<p>אפשר לשלוח תזכורת ראשונה כבר ביום שאחרי המועד. לפעמים הלקוח פשוט שכח. אם אין תשובה אחרי כמה ימים, שולחים את השנייה. בשלישית מבקשים תאריך אחרון, ושואלים אם יש בעיה.</p>
+<p>אם גם זה לא עוזר, או שמדובר בסכום גדול, כדאי להתייעץ עם עורך דין. הכלי הזה עוזר לנסח הודעה, והוא לא ייעוץ משפטי.</p>
+<h2>איך לא לפספס את הלקוח הבא</h2>
+<p>בקובץ האקסל "ניהול עסק קטן" רושמים כל עסקה עם מועד התשלום שלה. תשלום שעבר את המועד נצבע באדום, כך שרואים למי צריך לכתוב. 39 ₪, תשלום אחד.</p>
+<p><a class="btn" href="./">לראות את הקובץ</a></p>
+<p>עוד כלים חינמיים: <a href="mechir-lashaa.html">כמה לגבות לשעה</a>, <a href="hanacha.html">כמה עולה הנחה ללקוח</a></p>
+</section></main>
+<footer><b>עסק בסדר</b><nav class="links" aria-label="מידע משפטי"><a href="./">החנות</a><a class="cancel" href="legal.html#cancel">ביטול עסקה</a><a href="legal.html#terms">תנאי שימוש</a><a href="legal.html#privacy">פרטיות</a><a href="legal.html#access">נגישות</a></nav></footer>
+<script>
+const $ = i => document.getElementById(i), day = d => `${d.getDate()}.${d.getMonth() + 1}`;
+const ago = n => { const d = new Date(); d.setDate(d.getDate() + n); return d; };
+const d0 = ago(-7); $('due').value = [d0.getFullYear(), d0.getMonth() + 1, d0.getDate()].map(v => String(v).padStart(2, '0')).join('-');
+const link = () => { $('wa').href = 'https://wa.me/?text=' + encodeURIComponent($('msg').value); $('st').textContent = ''; };
+const draw = () => {
+  const n = $('name').value.trim(), w = $('what').value.trim(), s = +$('sum').value, v = $('due').value.split('-');
+  const due = v.length == 3 ? day(new Date(+v[0], v[1] - 1, +v[2])) : '[תאריך]';
+  const hi = h => h + (n ? ' ' + n : '') + ', ', pay = `התשלום על ${w || '[העבודה]'}, ${s > 0 ? s.toLocaleString('he-IL') + ' ₪' : '[סכום]'},`;
+  $('msg').value = [
+    () => `${hi('היי')}מה שלומך?\n\n${pay} היה אמור להגיע ב-${due}, ועדיין לא קיבלתי אותו. מתי אפשר לצפות להעברה?\n\nתודה!`,
+    () => `${hi('היי')}זו תזכורת נוספת.\n\n${pay} היה אמור להגיע ב-${due}, ועדיין לא קיבלתי אותו. באיזה תאריך תצא ההעברה?\n\nתודה.`,
+    () => `${hi('שלום')}\n\n${pay} פתוח מאז ${due}, גם אחרי התזכורות הקודמות.\n\nנא להעביר אותו עד ${day(ago(7))}. אם יש בעיה בחשבון או קושי לשלם, חשוב לי לדעת עכשיו, כדי שנמצא פתרון.\n\nתודה.`
+  ][+$('tone').value]().replace(/ \n/g, '\n'); link();
+};
+$('calc').addEventListener('input', draw); $('calc').addEventListener('submit', e => e.preventDefault()); $('msg').addEventListener('input', link);
+$('copy').addEventListener('click', async () => {
+  let ok = true;
+  try { await navigator.clipboard.writeText($('msg').value); } catch { $('msg').select(); ok = document.execCommand('copy'); }
+  $('st').textContent = ok ? 'ההודעה הועתקה.' : 'ההעתקה לא הצליחה. סמנו את הטקסט והעתיקו ידנית.';
+});
+draw();
+</script>
+</body></html>
